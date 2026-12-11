@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.9.24-21
+
+- Update the base image to `nousresearch/hermes-agent:v2026.9.24` (s6-overlay)
+- Hand off to the upstream `entrypoint-dispatch.sh` instead of the deprecated `entrypoint.sh` shim, fixing the `s6-setuidgid: not found` startup error
+- Chown `/data/nginx` to the `hermes` user so nginx can write its logs
+
 ## 2026.5.7-20
 
 - Fix the full dashboard router basename by injecting the real ingress `/dashboard` prefix into the served HTML

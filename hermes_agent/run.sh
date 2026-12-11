@@ -14,6 +14,8 @@ fi
 
 mkdir -p "${WORKSPACE_DIR}"
 mkdir -p "${HERMES_DATA_DIR}/nginx/body" "${HERMES_DATA_DIR}/nginx/proxy" "${HERMES_DATA_DIR}/nginx/fastcgi" "${HERMES_DATA_DIR}/nginx/uwsgi" "${HERMES_DATA_DIR}/nginx/scgi"
+# Upstream bootstrap only chowns known Hermes dirs; nginx runs as hermes and needs its own.
+chown -R hermes:hermes "${HERMES_DATA_DIR}/nginx"
 
 if [ ! -f "${INTERNAL_API_KEY_FILE}" ]; then
   "${HERMES_PYTHON}" - <<'PY'
@@ -146,4 +148,4 @@ fi
 
 export ENABLE_TERMINAL
 
-exec /opt/hermes/docker/entrypoint.sh /addon-run.sh
+exec /opt/hermes/docker/entrypoint-dispatch.sh /addon-run.sh

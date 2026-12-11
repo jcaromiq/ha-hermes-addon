@@ -8,11 +8,11 @@ GitHub repository:
 - `https://github.com/diegaccio/ha-hermes-addon`
 
 Current add-on:
-- `hermes_agent`: minimal ingress-first wrapper around the official `nousresearch/hermes-agent:v2026.5.7` image
+- `hermes_agent`: minimal ingress-first wrapper around the official `nousresearch/hermes-agent:v2026.9.24` image
 
 Status:
-- current add-on version: `2026.5.7-20`
-- pinned to Hermes `v2026.5.7`
+- current add-on version: `2026.9.24-21`
+- pinned to Hermes `v2026.9.24`
 - targets `amd64` and `aarch64`
 
 ## Install in Home Assistant
